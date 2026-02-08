@@ -1,0 +1,7 @@
+# Copy this file to terraform.tfvars and fill in values
+# DO NOT commit terraform.tfvars to version control
+
+# Production environment - ensure values are reviewed before applying
+location     = "westeurope"
+project_name = "cdp"
+alert_email  = "platform-alerts@example.com"

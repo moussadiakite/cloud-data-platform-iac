@@ -1,0 +1,118 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in an infrastructure module or environment.
+title: "[Bug]: "
+labels:
+  - bug
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a bug. Please fill out the form below so we can investigate effectively.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of the bug.
+      placeholder: Describe what went wrong.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module Affected
+      description: Which module is affected by this bug?
+      multiple: true
+      options:
+        - "azure/modules/databricks"
+        - "azure/modules/adls_gen2"
+        - "azure/modules/container_apps"
+        - "azure/modules/data_factory"
+        - "azure/modules/key_vault"
+        - "azure/modules/networking"
+        - "azure/modules/monitoring"
+        - "aws/modules/s3_data_lake"
+        - "aws/modules/glue"
+        - "aws/modules/lambda"
+        - "aws/modules/kinesis"
+        - "aws/modules/iam"
+        - "aws/modules/networking"
+        - "aws/modules/monitoring"
+        - "azure/environments/dev"
+        - "azure/environments/prod"
+        - "aws/environments/dev"
+        - "aws/environments/prod"
+        - "Other (specify in description)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      description: In which environment did you encounter this bug?
+      options:
+        - dev
+        - prod
+        - both
+        - N/A (module-level issue)
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected Behavior
+      description: What did you expect to happen?
+      placeholder: Describe the expected outcome.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual_behavior
+    attributes:
+      label: Actual Behavior
+      description: What actually happened? Include error messages and relevant log output.
+      placeholder: Describe what actually occurred. Paste error output in a code block if applicable.
+    validations:
+      required: true
+
+  - type: input
+    id: terraform_version
+    attributes:
+      label: Terraform Version
+      description: "Output of `terraform version`."
+      placeholder: "e.g. Terraform v1.5.7"
+    validations:
+      required: true
+
+  - type: input
+    id: provider_version
+    attributes:
+      label: Provider Version
+      description: "Version of the relevant provider (azurerm, aws, etc.)."
+      placeholder: "e.g. azurerm 3.75.0 / aws 5.20.0"
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps_to_reproduce
+    attributes:
+      label: Steps to Reproduce
+      description: Minimal steps to reproduce the issue.
+      placeholder: |
+        1. Navigate to `azure/environments/dev`
+        2. Run `terraform plan -var-file=terraform.tfvars`
+        3. Observe the error in the output
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context
+      description: Any other information that might help — screenshots, links, related issues, etc.
+    validations:
+      required: false

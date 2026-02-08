@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars and fill in values
+region       = "eu-west-1"
+project_name = "cdp"
+alert_email  = "ops-team@example.com"
+
+# KMS key for S3 and SNS encryption (recommended for prod)
+kms_key_arn = "arn:aws:kms:eu-west-1:ACCOUNT_ID:key/KEY_ID"
+
+# Cross-account role ARNs that can assume the data engineer role
+trusted_role_arns = [
+  # "arn:aws:iam::ACCOUNT_ID:role/ROLE_NAME"
+]

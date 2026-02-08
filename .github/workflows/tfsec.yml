@@ -1,0 +1,68 @@
+name: tfsec Security Scan
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "azure/**"
+      - "aws/**"
+      - "*.tf"
+      - ".github/workflows/tfsec.yml"
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  tfsec:
+    name: tfsec — ${{ matrix.cloud }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cloud: azure
+            directory: azure
+          - cloud: aws
+            directory: aws
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run tfsec
+        uses: aquasecurity/tfsec-action@v1.0.3
+        with:
+          working_directory: ${{ matrix.directory }}
+          soft_fail: false
+          format: sarif
+          out: tfsec-${{ matrix.cloud }}.sarif
+
+      - name: Upload SARIF results
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: tfsec-${{ matrix.cloud }}.sarif
+          category: tfsec-${{ matrix.cloud }}
+
+  tfsec-pr-comment:
+    name: tfsec PR Comment — ${{ matrix.cloud }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cloud: azure
+            directory: azure
+          - cloud: aws
+            directory: aws
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run tfsec with reviewer comment
+        uses: aquasecurity/tfsec-pr-commenter-action@v1.3.1
+        with:
+          working_directory: ${{ matrix.directory }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          soft_fail_commenter: false

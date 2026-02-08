@@ -1,0 +1,98 @@
+name: Feature Request
+description: Suggest a new feature, module, or improvement for the data platform infrastructure.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for suggesting an improvement. Please describe your idea so we can evaluate and prioritize it.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of the feature or improvement you would like.
+      placeholder: Describe the feature at a high level.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      description: Which module does this feature relate to? Select "New Module" if proposing something entirely new.
+      multiple: true
+      options:
+        - "azure/modules/databricks"
+        - "azure/modules/adls_gen2"
+        - "azure/modules/container_apps"
+        - "azure/modules/data_factory"
+        - "azure/modules/key_vault"
+        - "azure/modules/networking"
+        - "azure/modules/monitoring"
+        - "aws/modules/s3_data_lake"
+        - "aws/modules/glue"
+        - "aws/modules/lambda"
+        - "aws/modules/kinesis"
+        - "aws/modules/iam"
+        - "aws/modules/networking"
+        - "aws/modules/monitoring"
+        - "azure/environments (general)"
+        - "aws/environments (general)"
+        - "New Module"
+        - "Cross-cutting / CI-CD"
+    validations:
+      required: true
+
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use Case
+      description: Describe the real-world scenario or problem this feature would solve.
+      placeholder: |
+        As a data engineer, I need to ... so that ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_solution
+    attributes:
+      label: Proposed Solution
+      description: How do you envision this feature being implemented? Include Terraform resource types, architectural notes, or references to cloud documentation where applicable.
+      placeholder: |
+        - Create a new module at `azure/modules/synapse`
+        - Expose variables for workspace name, SKU, and linked storage
+        - Include outputs for workspace ID and endpoint URL
+    validations:
+      required: true
+
+  - type: dropdown
+    id: cloud_provider
+    attributes:
+      label: Cloud Provider
+      description: Which cloud provider does this feature target?
+      options:
+        - Azure
+        - AWS
+        - Both
+        - N/A
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Have you considered any alternative approaches? If so, describe them and explain why the proposed solution is preferred.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional Context
+      description: Any other information — architecture diagrams, links to cloud documentation, related issues, etc.
+    validations:
+      required: false
